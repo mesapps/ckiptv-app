@@ -67,7 +67,7 @@
   .grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
   .card { grid-column: span 2; min-width: 0; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 8px; }
   .card.wide { grid-column: span 3; }
-  .card.hl { border-color: var(--blue); box-shadow: 0 0 0 2px rgba(30,155,255,.25); }
+  .card.full { grid-column: span 6; border-left: 4px solid var(--accent); }  .card.hl { border-color: var(--blue); box-shadow: 0 0 0 2px rgba(30,155,255,.25); }
   .card .ico { font-size: 30px; line-height: 1; }
   .card p { margin: 0; color: var(--dim); font-size: 15px; }
   .card .meta { font-size: 13px; color: var(--dim); }
@@ -104,7 +104,7 @@
   }
   @media (max-width: 760px) {
     .grid { grid-template-columns: 1fr; }
-    .card, .card.wide { grid-column: auto; }
+    .card, .card.wide, .card.full { grid-column: auto; }
   }
   @media (max-width: 520px) {
     h1 { font-size: 25px; }
@@ -122,7 +122,7 @@
     <img src="logo.png" alt="CK IPTV logo">
     <h1>CK IPTV</h1>
     <p class="tag">Your channels, movies and series with the same look on your TV, phone, tablet and PC.</p>
-    <span class="ver" id="ver">Android 3.11 · PC 1.6.6</span>
+    <span class="ver" id="ver">Android 3.27 · PC 1.7.4</span>
     <div class="reco" id="reco"></div>
   </div>
 </header>
@@ -160,7 +160,7 @@
         <div class="ico">📺</div>
         <h3>Android TV, Google TV, Fire TV</h3>
         <p>Android TVs and boxes, Chromecast with Google TV, Fire TV Stick.</p>
-        <span class="meta" data-size="CK_IPTV_TV.apk" data-label="APK file">APK file · about 7 MB</span>
+        <span class="meta" data-size="CK_IPTV_TV.apk" data-label="APK file">APK file · about 11 MB</span>
         <p class="meta hidden" id="dlcode">On the TV: <b>Downloader</b> app, code <b id="dlcodeval"></b></p>
         <div class="actions"><a class="btn" data-file="CK_IPTV_TV.apk">Download</a></div>
       </article>
@@ -169,7 +169,7 @@
         <div class="ico">📱</div>
         <h3>Android phone and tablet</h3>
         <p>Android 7 or newer. Installs alongside the TV version.</p>
-        <span class="meta" data-size="CK_IPTV_Mobile.apk" data-label="APK file">APK file · about 7 MB</span>
+        <span class="meta" data-size="CK_IPTV_Mobile.apk" data-label="APK file">APK file · about 11 MB</span>
         <div class="actions"><a class="btn" data-file="CK_IPTV_Mobile.apk">Download</a></div>
       </article>
 
@@ -181,6 +181,21 @@
         <div class="actions">
           <a class="btn" data-file="CK_IPTV_PC_Setup.exe">Installer</a>
           <a class="btn ghost" data-file="CK_IPTV_PC_Portable.exe">Portable</a>
+        </div>
+      </article>
+
+      <article class="card full" id="voix">
+        <div class="ico">🗣️</div>
+        <h3>“French Voice” edition (Android)</h3>
+        <p>For foreign-language movies and series with French subtitles: the app reads the subtitles aloud in French
+           and lowers the original sound. Device voice or natural Female / Male voices (downloaded once in the app, 75 MB,
+           then offline). Also lets you import a subtitle file (.srt, .vtt, .ass) from a USB stick or a network folder.</p>
+        <p>It replaces the normal version on the device: activation, settings and favourites are kept.</p>
+        <span class="meta"><span data-size="CK_IPTV_Voix_TV.apk" data-label="TV">TV · about 27 MB</span> ·
+          <span data-size="CK_IPTV_Voix_Mobile.apk" data-label="Phone, tablet">Phone, tablet · about 27 MB</span></span>
+        <div class="actions">
+          <a class="btn" data-file="CK_IPTV_Voix_TV.apk">📺 Android TV / Fire TV</a>
+          <a class="btn" data-file="CK_IPTV_Voix_Mobile.apk">📱 Phone, tablet</a>
         </div>
       </article>
 
@@ -263,6 +278,9 @@
 
   <section id="aide" class="faq">
     <h2>Common problems</h2>
+    <details><summary>Normal or “French Voice” version?</summary>
+      <p>Both have the same channels, movies, series and TV guide. The <b>French Voice</b> version adds reading the subtitles
+         aloud and subtitle import; it is bigger (about 27 MB). To switch, just install the other file over it: nothing is lost.</p></details>
     <details><summary>“Invalid code” or “already used”</summary>
       <p>Check the 8 characters. A code can only be used once: ask for a new one.</p></details>
     <details><summary>“Licence expired”</summary>
