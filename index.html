@@ -393,8 +393,11 @@
     if (DOWNLOADER_CODE) {
       document.getElementById("dlcode").classList.remove("hidden");
       document.getElementById("dlcodeval").textContent = DOWNLOADER_CODE;
+      var dlLink = '<a href="https://aftv.news/' + DOWNLOADER_CODE + '">aftv.news/' + DOWNLOADER_CODE + '</a>';
+      document.getElementById("dlcode").insertAdjacentHTML("beforeend", " · lien " + dlLink);
       document.getElementById("tv-get").innerHTML = "Ouvrez Downloader, tapez le code <b>" + DOWNLOADER_CODE +
-        "</b> puis <b>Go</b> : le téléchargement démarre.";
+        "</b> puis <b>Go</b> : le téléchargement démarre. Vous pouvez aussi ouvrir le lien " + dlLink +
+        " dans le navigateur de la TV ou de l'appareil.";
     }
 
     // WhatsApp

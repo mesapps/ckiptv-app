@@ -379,8 +379,11 @@
     if (DOWNLOADER_CODE) {
       document.getElementById("dlcode").classList.remove("hidden");
       document.getElementById("dlcodeval").textContent = DOWNLOADER_CODE;
+      var dlLink = '<a href="https://aftv.news/' + DOWNLOADER_CODE + '">aftv.news/' + DOWNLOADER_CODE + '</a>';
+      document.getElementById("dlcode").insertAdjacentHTML("beforeend", " · link " + dlLink);
       document.getElementById("tv-get").innerHTML = "Open Downloader, type the code <b>" + DOWNLOADER_CODE +
-        "</b> then <b>Go</b>: the download starts.";
+        "</b> then <b>Go</b>: the download starts. You can also open the link " + dlLink +
+        " in the browser of the TV or device.";
     }
 
     if (WHATSAPP) {
