@@ -112,17 +112,75 @@
     .btn { width: 100%; }
     .card .actions .btn { width: auto; flex: 1; }
   }
+
+  /* ------------------------------------------------------------ thème clair / sombre
+     data-theme sur <html> : choisi par le bouton ☀/🌙 (retenu), sinon celui de l'appareil. */
+  :root { --hdr: #16305E; --navbg: rgba(11,18,32,.92); --chip: rgba(11,18,32,.5); --shadow: 0 10px 30px rgba(0,0,0,.45); }
+  :root[data-theme="light"] {
+    --bg: #F4F7FB; --bg2: #EAF0F8; --card: #FFFFFF; --line: #D5DEEA;
+    --text: #142033; --dim: #536273; --blue: #0A6DD8; --blue2: #0A5CC0;
+    --accent: #B97A00; --ok: #1E9450;
+    --hdr: #CFE2FF; --navbg: rgba(244,247,251,.94); --chip: rgba(255,255,255,.7); --shadow: 0 10px 30px rgba(20,32,51,.18);
+  }
+  header { background: radial-gradient(ellipse at top, var(--hdr) 0%, var(--bg) 70%); }
+  nav { background: var(--navbg); }
+  .lang { background: var(--chip); }
+  :root[data-theme="light"] header img { filter: drop-shadow(0 1px 1px rgba(0,0,0,.55)) drop-shadow(0 3px 8px rgba(10,40,90,.35)); }
+  :root[data-theme="light"] .tabs button[aria-selected="true"], :root[data-theme="light"] .btn { color: #fff; }
+  :root[data-theme="light"] .btn.ghost { color: var(--text); }
+  .themebtn { position: absolute; top: 12px; left: 16px; padding: 5px 12px; border: 1px solid var(--line); border-radius: 99px;
+              color: var(--text); background: var(--chip); font-size: 14px; cursor: pointer; font-family: inherit; }
+  .themebtn:hover { border-color: var(--blue); }
+
+  /* ------------------------------------------------------------ assistant */
+  .ask-open { position: fixed; right: 16px; bottom: 16px; z-index: 20; box-shadow: var(--shadow); border-radius: 99px; padding: 12px 18px; }
+  .ask { position: fixed; right: 16px; bottom: 16px; z-index: 21; width: 380px; max-width: calc(100vw - 32px);
+         height: 560px; max-height: calc(100vh - 32px); display: flex; flex-direction: column;
+         background: var(--bg2); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); overflow: hidden; }
+  .ask-head { display: flex; align-items: center; gap: 10px; padding: 12px 14px; background: var(--card); border-bottom: 1px solid var(--line); }
+  .ask-head b { flex: 1; font-size: 16px; }
+  .ask-head small { display: block; color: var(--dim); font-weight: 400; font-size: 12px; }
+  .ask-x { background: none; border: 0; color: var(--dim); font-size: 22px; cursor: pointer; line-height: 1; padding: 4px 8px; }
+  .ask-log { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+  .msg { max-width: 88%; padding: 10px 12px; border-radius: 14px; font-size: 15px; line-height: 1.45; }
+  .msg.bot { align-self: flex-start; background: var(--card); border: 1px solid var(--line); border-bottom-left-radius: 4px; }
+  .msg.me { align-self: flex-end; background: var(--blue2); color: #fff; border-bottom-right-radius: 4px; }
+  .msg p { margin: 0 0 6px; } .msg p:last-child { margin: 0; }
+  .msg ul { margin: 4px 0; padding-left: 18px; }
+  .msg .more { margin-top: 8px; font-size: 13px; color: var(--dim); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; align-self: flex-start; }
+  .chips button { background: var(--card); color: var(--text); border: 1px solid var(--line); border-radius: 99px; padding: 6px 12px;
+                  font-size: 13px; cursor: pointer; font-family: inherit; text-align: left; }
+  .chips button:hover { border-color: var(--blue); }
+  .ask-form { display: flex; gap: 8px; padding: 10px; border-top: 1px solid var(--line); background: var(--card); }
+  .ask-form input { flex: 1; min-width: 0; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line);
+                    background: var(--bg); color: var(--text); font: inherit; font-size: 15px; }
+  .ask-form .btn { padding: 10px 14px; width: auto; }
+  @media (max-width: 520px) {
+    .ask { right: 8px; bottom: 8px; max-width: calc(100vw - 16px); height: calc(100vh - 16px); }
+    .ask-open { width: auto; }
+  }
 </style>
+<script>
+  // Thème clair / sombre avant l'affichage (pas de flash) : choix retenu, sinon celui de l'appareil.
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("ckTheme"); } catch (e) {}
+    if (t !== "light" && t !== "dark") t = window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
 </head>
 <body>
 
 <header>
+  <button class="themebtn" id="themebtn" type="button" aria-label="Changer de thème"></button>
   <a class="lang" href="en.html" hreflang="en" lang="en" data-lang="en">🌐 English</a>
   <div class="wrap">
     <img src="logo.png" alt="Logo CK IPTV">
     <h1>CK IPTV</h1>
     <p class="tag">Vos chaînes, films et séries avec la même présentation sur la TV, le téléphone, la tablette et le PC.</p>
-    <span class="ver" id="ver">Android 3.27 · PC 1.7.4</span>
+    <span class="ver" id="ver">Android 3.30 · PC 1.7.7</span>
     <div class="reco" id="reco"></div>
   </div>
 </header>
@@ -428,6 +486,286 @@
           });
         }).catch(function () {});
     }
+  })();
+</script>
+<button class="btn ask-open" id="ask-open" type="button">💬 Une question ?</button>
+<div class="ask hidden" id="ask" role="dialog" aria-label="Assistant CK IPTV">
+  <div class="ask-head"><b>Assistant CK IPTV<small>Réponses automatiques</small></b><button class="ask-x" id="ask-x" type="button" aria-label="Fermer">×</button></div>
+  <div class="ask-log" id="ask-log" aria-live="polite"></div>
+  <form class="ask-form" id="ask-form"><input id="ask-in" type="text" autocomplete="off" placeholder="Votre question…" aria-label="Votre question…"><button class="btn" type="submit">Envoyer</button></form>
+</div>
+<script>
+  // ------------------------------------------------------------ assistant : textes et réponses (français)
+  var CK_ASK = {
+    ui: {
+      toLight: "☀️ Clair", toDark: "🌙 Sombre",
+      welcome: "Bonjour ! Je réponds aux questions sur CK IPTV : installation, code d'activation, problèmes… Écrivez votre question ou choisissez :",
+      hello: "Bonjour ! Que voulez-vous savoir ?",
+      unknown: "Je n'ai pas trouvé de réponse à cette question. Essayez d'autres mots, ou écrivez-nous :",
+      seeAlso: "Voir aussi :",
+      wa: "💬 Écrire sur WhatsApp", contactLink: "Nous contacter", waText: "Bonjour, j'ai une question sur CK IPTV.",
+      stop: "le la les un une des de du d l j je tu il on nous vous mon ma mes ton ta tes son sa ses et ou a au aux en est ce c " +
+            "qu que qui quoi quel quelle quels comment pourquoi faire fait peut peux puis pour par sur dans avec pas ne n " +
+            "y il elle ils me m se s t est-ce svp merci bonjour salut sais savoir veux voudrais aimerais avoir mettre"
+    },
+    start: [0, 4, 9, 22],
+    kb: [
+      /* 0 */ { q: "Comment obtenir un code d'activation ?", wa: true,
+        k: ["obtenir code", "acheter code", "avoir code", "code activation", "prix", "tarif", "combien coute", "payer", "abonnement ck", "acheter"],
+        a: "<p>Le code d'activation s'obtient auprès de nous, sur WhatsApp. Il a 8 caractères et son début donne la durée :</p>" +
+           "<ul><li><b>2</b>… 2 jours · <b>7</b>… 7 jours</li><li><b>31</b>… 1 mois · <b>366</b>… 1 an</li><li><b>00</b>… illimité</li></ul>" +
+           "<p>Chaque code ne sert qu'une fois.</p>" },
+      /* 1 */ { q: "CK IPTV fournit-il des chaînes ?",
+        k: ["fournit chaines", "chaines incluses", "chaines dedans", "contient chaines", "chaines fournies", "c est quoi", "ck iptv", "lecteur", "liste chaines", "abonnement iptv", "gratuit"],
+        a: "<p><b>Non : CK IPTV est un lecteur.</b> Il n'inclut aucune chaîne. Vous entrez votre propre abonnement IPTV " +
+           "(Xtream Codes, liste M3U ou lien de flux) dans les Réglages, puis l'appli affiche vos chaînes, films et séries.</p>" },
+      /* 2 */ { q: "« Code invalide » ou « déjà utilisé »", wa: true,
+        k: ["code invalide", "deja utilise", "code refuse", "code ne marche pas", "code faux", "erreur code"],
+        a: "<p>Vérifiez les 8 caractères (les lettres I et O ne sont jamais utilisées dans les codes ; 0 et 1 sont des chiffres). " +
+           "Un code ne sert qu'une fois : s'il a déjà servi, demandez-en un nouveau.</p>" },
+      /* 3 */ { q: "« Licence expirée » : que faire ?", wa: true,
+        k: ["licence expiree", "expire", "expiree", "fin licence", "prolonger", "renouveler", "jours restants"],
+        a: "<p>Entrez un nouveau code : l'écran d'activation revient tout seul. Pour ajouter des jours avant la fin : " +
+           "<b>Réglages › Listes et Licence › Prolonger la licence</b> (les jours s'ajoutent : 2 + 2 = 4 jours).</p>" },
+      /* 4 */ { q: "Installer sur Android TV ou Fire TV",
+        k: ["installer tv", "android tv", "fire tv", "firestick", "fire stick", "google tv", "boitier", "downloader", "chromecast", "installer sur la tele", "mi box"],
+        a: "<ol style='margin:0;padding-left:18px'><li>Installez l'appli gratuite <b>Downloader</b> (Play Store ou Appstore Amazon).</li>" +
+           "<li>Autorisez-la à installer des applis inconnues (Paramètres › Applications › Sécurité, ou sur Fire TV : Ma Fire TV › Options pour les développeurs).</li>" +
+           "<li>Dans Downloader, tapez le code <b>" + (window.DOWNLOADER_CODE || "") + "</b> puis Go.</li>" +
+           "<li><b>Installer</b> (si Play Protect avertit : Installer quand même), puis entrez le code d'activation.</li></ol>" +
+           "<p>Détails : <a href='#installer'>section Installation</a>.</p>" },
+      /* 5 */ { q: "Installer sur un téléphone ou une tablette Android",
+        k: ["telephone", "tablette", "smartphone", "portable android", "mobile", "installer telephone"],
+        a: "<p>Sur le téléphone, ouvrez cette page, <a href='#telecharger'>Télécharger</a> › « Téléphone et tablette Android ». " +
+           "Ouvrez le fichier, autorisez Chrome (ou Fichiers) à installer des applis inconnues, puis <b>Installer</b>. Android 7 ou plus récent.</p>" },
+      /* 6 */ { q: "Installer sur un PC Windows",
+        k: ["pc", "windows", "ordinateur", "laptop", "smartscreen", "portable exe", "installer pc"],
+        a: "<p>Choisissez <b>À installer</b> (raccourci sur le bureau) ou <b>Portable</b> (sans installation, par exemple sur une clé USB) dans " +
+           "<a href='#telecharger'>Télécharger</a>. Si Windows SmartScreen avertit : <b>Informations complémentaires › Exécuter quand même</b>. " +
+           "Windows 10 ou 11.</p>" },
+      /* 7 */ { q: "Et sur une TV Samsung ?", wa: true,
+        k: ["samsung", "tizen", "tv samsung", "tele samsung", "televiseur samsung"],
+        a: "<p>Sur les TV Samsung, l'appli s'installe depuis un PC, la TV étant en mode développeur. <b>Nous faisons l'installation pour vous</b> : contactez-nous.</p>" },
+      /* 8 */ { q: "iPhone, iPad, TV LG ?",
+        k: ["iphone", "ipad", "apple", "ios", "lg", "webos", "mac", "macbook", "roku"],
+        a: "<p>Pas de version pour iPhone, iPad, Mac ni TV LG pour le moment. CK IPTV existe pour Android TV / Fire TV, téléphone et tablette Android, PC Windows et TV Samsung.</p>" },
+      /* 9 */ { q: "Ajouter une chaîne aux favoris",
+        k: ["favori", "favoris", "coeur", "ajouter favori", "mettre en favori", "touche jaune"],
+        a: "<p>Plusieurs façons :</p><ul><li><b>Pendant la lecture</b> (TV) : OK, puis flèche Haut sur « ♡ Ajouter aux favoris », ou la <b>touche jaune</b>. " +
+           "Sur téléphone et tablette : le <b>♥</b> du bandeau.</li><li>Dans les listes : <b>touche jaune</b> sur une chaîne (PC : touche <b>Y</b>).</li></ul>" +
+           "<p>Les favoris sont dans la tuile <b>Favoris</b> de l'accueil.</p>" },
+      /* 10 */ { q: "Version normale ou « Voix française » ?",
+        k: ["voix francaise", "voix", "lecture sous titres", "edition voix", "difference version", "quelle version", "doublage"],
+        a: "<p>Les deux ont les mêmes chaînes, films et séries. La version <b>Voix française</b> lit les sous-titres français à voix haute " +
+           "(films en langue étrangère) et permet d'importer des sous-titres ; elle est plus lourde (environ 27 Mo). " +
+           "On passe de l'une à l'autre en installant l'autre fichier par-dessus : rien n'est perdu.</p>" },
+      /* 11 */ { q: "Mettre à jour l'appli",
+        k: ["mise a jour", "mettre a jour", "nouvelle version", "update", "derniere version", "actualiser appli"],
+        a: "<p>Téléchargez la nouvelle version sur cette page et installez-la <b>par-dessus</b> l'ancienne. L'activation, les réglages et les favoris sont conservés.</p>" },
+      /* 12 */ { q: "Identifiant ou mot de passe refusé",
+        k: ["mot de passe", "identifiant", "login", "refuse", "connexion refusee", "compte refuse", "serveur", "xtream"],
+        a: "<p>Vérifiez l'abonnement dans <b>Réglages › Listes</b> : serveur (avec http:// et le port s'il y en a un), identifiant et mot de passe, " +
+           "en respectant les majuscules. Si cela ne marche toujours pas, votre fournisseur IPTV peut vérifier que l'abonnement est actif.</p>" },
+      /* 13 */ { q: "« Trop de connexions » / compte déjà utilisé",
+        k: ["trop de connexions", "deja utilise ailleurs", "autre appareil", "connexions", "compte utilise", "max connexions"],
+        a: "<p>L'abonnement est utilisé sur un autre appareil en même temps. Fermez l'IPTV ailleurs. " +
+           "<b>Réglages › Listes › Appareils de ce compte</b> montre où il est utilisé et ce qui est regardé.</p>" },
+      /* 14 */ { q: "Ça coupe, ça charge, « connexion faible »",
+        k: ["coupe", "charge", "lent", "saccade", "buffer", "connexion faible", "freeze", "bloque image", "lag", "qualite"],
+        a: "<p>L'appli baisse déjà la qualité quand c'est possible. Rapprochez-vous de la box ou utilisez un câble, " +
+           "ou choisissez une qualité maximale plus basse dans <b>Réglages › Affichage et langue</b>. " +
+           "Le test <b>Débit</b> de l'accueil indique si c'est votre Internet ou le serveur de la chaîne qui est lent.</p>" },
+      /* 15 */ { q: "« Format vidéo non pris en charge »",
+        k: ["format", "non pris en charge", "ne se lit pas", "ecran noir", "pas d image", "video ne marche"],
+        a: "<p>Essayez une autre version de la chaîne (HD, SD). Sur PC, la touche <b>V</b> ouvre la vidéo dans VLC (à installer depuis videolan.org).</p>" },
+      /* 16 */ { q: "Code du contrôle parental (cadenas)",
+        k: ["cadenas", "parental", "code parental", "pin", "verrou", "adulte", "enfant", "0000"],
+        a: "<p>Le cadenas, c'est le contrôle parental. Le code par défaut est <b>0000</b>. Vous pouvez le changer et choisir les catégories " +
+           "verrouillées dans <b>Réglages › Contrôle parental</b>.</p>" },
+      /* 17 */ { q: "L'installation est bloquée",
+        k: ["installation bloquee", "impossible installer", "sources inconnues", "play protect", "bloque installation", "n installe pas", "application non installee"],
+        a: "<p>Autorisez l'appli qui ouvre le fichier (Downloader, Chrome, Fichiers) à <b>installer des applis inconnues</b>. " +
+           "Si Play Protect avertit, choisissez <b>Installer quand même</b> : l'appli ne vient pas du Play Store. " +
+           "Si une ancienne version d'une autre origine est installée, désinstallez-la d'abord.</p>" },
+      /* 18 */ { q: "Guide TV et replays",
+        k: ["guide tv", "programme", "epg", "replay", "rattrapage", "catch up", "matchs en direct", "grille"],
+        a: "<p>Dans <b>TV en direct</b>, le menu <b>⋮</b> propose « Guide TV » (grille des programmes, aussi touche bleue), " +
+           "« Sources du Guide TV » (guides gratuits par pays) et « Replays et matchs en direct » (si votre abonnement Xtream propose le replay).</p>" },
+      /* 19 */ { q: "Sous-titres, langue, vitesse",
+        k: ["sous titres", "sous titre", "langue", "changer langue", "anglais", "allemand", "langue audio", "piste audio", "vitesse lecture", "extras", "vo", "vf"],
+        a: "<p>Pendant un film ou une série : <b>⚙ Extras</b> pour les sous-titres, la langue (piste audio) et la vitesse de lecture, " +
+           "quand le film les propose. La langue de l'appli se choisit dans <b>Réglages › Affichage et langue</b> (français, anglais, allemand).</p>" },
+      /* 20 */ { q: "Utiliser plusieurs appareils / synchroniser",
+        k: ["synchroniser", "synchronisation", "plusieurs appareils", "partager favoris", "meme compte", "deux appareils", "appareils de ce compte"],
+        a: "<p><b>Réglages › Listes › Synchroniser mes appareils</b> : les appareils du même abonnement partagent, au choix, favoris, reprises, " +
+           "catégories cachées, contrôle parental et sources du Guide TV. « Appareils de ce compte » montre où l'abonnement est utilisé. " +
+           "Chaque appareil a besoin de son propre code d'activation.</p>" },
+      /* 21 */ { q: "Changer de thème (clair, sombre…)",
+        k: ["theme", "couleur", "clair", "sombre", "sable", "prisme", "noir", "fond ecran", "apparence"],
+        a: "<p><b>Réglages › Affichage et langue › Thème</b> : Bleu nuit, Noir, Prisme ou Sable (clair).</p>" },
+      /* 22 */ { q: "Où entrer mon abonnement IPTV ?",
+        k: ["entrer abonnement", "ajouter liste", "m3u", "lien m3u", "ajouter abonnement", "configurer", "parametrer", "premiere utilisation"],
+        a: "<p>Après l'activation, les Réglages s'ouvrent : <b>Ajouter une liste</b>, choisissez la source (Xtream Codes, liste M3U ou lien de flux), " +
+           "entrez les informations de votre fournisseur, puis <b>Enregistrer</b>. Plusieurs listes peuvent être enregistrées.</p>" },
+      /* 23 */ { q: "Passer une vidéo du téléphone à la TV",
+        k: ["caster", "cast", "telephone vers tv", "envoyer sur la tv", "lire sur la tv", "chromecast telephone"],
+        a: "<p>Dans le lecteur du téléphone, le bouton <b>📺</b> envoie la vidéo sur la TV Android (même Wi-Fi, appli CK IPTV ouverte sur la TV).</p>" },
+      /* 24 */ { q: "Télécharger un film pour le regarder hors ligne",
+        k: ["telecharger film", "hors ligne", "sans internet", "offline", "enregistrer film", "download"],
+        a: "<p>Sur téléphone, tablette et PC : appui long sur un film (ou bouton ⬇ dans le lecteur), et « Télécharger la saison » pour une série. " +
+           "Les téléchargements sont dans la tuile <b>Téléchargements</b>. Pas sur la TV.</p>" },
+      /* 25 */ { q: "Nous contacter", wa: true,
+        k: ["contact", "contacter", "whatsapp", "parler", "humain", "aide", "support", "numero"],
+        a: "<p>Pour un code d'activation, une installation sur TV Samsung ou toute question :</p>" }
+    ]
+  };
+
+  // ------------------------------------------------------------ thème : bouton ☀ / 🌙
+  (function () {
+    var b = document.getElementById("themebtn"), root = document.documentElement;
+    function label() {
+      var light = root.getAttribute("data-theme") === "light";
+      b.textContent = light ? CK_ASK.ui.toDark : CK_ASK.ui.toLight;
+    }
+    b.addEventListener("click", function () {
+      var t = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+      root.setAttribute("data-theme", t);
+      try { localStorage.setItem("ckTheme", t); } catch (e) {}
+      label();
+    });
+    // Sans choix retenu, la page suit l'appareil quand il change de mode.
+    if (window.matchMedia) {
+      var mq = matchMedia("(prefers-color-scheme: light)");
+      var follow = function (e) {
+        var saved = null;
+        try { saved = localStorage.getItem("ckTheme"); } catch (x) {}
+        if (!saved) { root.setAttribute("data-theme", e.matches ? "light" : "dark"); label(); }
+      };
+      if (mq.addEventListener) mq.addEventListener("change", follow); else if (mq.addListener) mq.addListener(follow);
+    }
+    label();
+  })();
+
+  // ------------------------------------------------------------ assistant (réponses écrites ici, sans IA externe)
+  // Chaque entrée : k = mots ou expressions qui la désignent, q = la question telle qu'affichée, a = la réponse (HTML).
+  (function () {
+    var ui = CK_ASK.ui, kb = CK_ASK.kb;
+    var openBtn = document.getElementById("ask-open"), box = document.getElementById("ask"),
+        log = document.getElementById("ask-log"), form = document.getElementById("ask-form"), input = document.getElementById("ask-in");
+
+    function norm(s) {
+      return " " + s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "")
+        .replace(/[^a-z0-9]+/g, " ").trim() + " ";
+    }
+    var STOP = " " + ui.stop + " ";
+    function words(s) { return norm(s).trim().split(" ").filter(function (w) { return w.length > 1 && STOP.indexOf(" " + w + " ") < 0; }); }
+    // Mots proches : même début (activer / activation, installer / installation).
+    function near(a, b) {
+      if (a === b) return true;
+      var n = Math.min(a.length, b.length);
+      if (n < 5) return false; // « tele » ne doit pas trouver « telephone »
+      var stem = Math.min(n, 6);
+      return a.slice(0, stem) === b.slice(0, stem);
+    }
+    kb.forEach(function (e) {
+      e.keys = e.k.map(function (k) { return { text: norm(k), words: words(k) }; });
+    });
+    function score(e, qn, qw) {
+      var s = 0;
+      e.keys.forEach(function (k) {
+        if (k.words.length > 1) {
+          if (qn.indexOf(k.text) >= 0) s += 3 * k.words.length;               // expression exacte
+          else {
+            var hit = k.words.filter(function (w) { return qw.some(function (x) { return near(x, w); }); }).length;
+            if (hit === k.words.length) s += 2 * hit;                          // tous ses mots, dans le désordre
+          }
+        } else if (k.words.length === 1 && qw.some(function (x) { return near(x, k.words[0]); })) s += 2;
+      });
+      return s;
+    }
+    function find(q) {
+      var qn = norm(q), qw = words(q);
+      return kb.map(function (e) { return { e: e, s: score(e, qn, qw) }; })
+        .filter(function (r) { return r.s > 0; })
+        .sort(function (a, b) { return b.s - a.s; });
+    }
+
+    function add(cls, html) {
+      var d = document.createElement("div");
+      d.className = "msg " + cls;
+      d.innerHTML = html;
+      log.appendChild(d);
+      log.scrollTop = log.scrollHeight;
+      return d;
+    }
+    function chips(list) {
+      var d = document.createElement("div");
+      d.className = "chips";
+      list.forEach(function (e) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.textContent = e.q;
+        b.addEventListener("click", function () { ask(e.q, e); });
+        d.appendChild(b);
+      });
+      log.appendChild(d);
+      log.scrollTop = log.scrollHeight;
+    }
+    function contact() {
+      return window.WHATSAPP ? '<a href="https://wa.me/' + WHATSAPP + "?text=" + encodeURIComponent(ui.waText) +
+        '" target="_blank" rel="noopener">' + ui.wa + "</a>" : '<a href="#contact">' + ui.contactLink + "</a>";
+    }
+    function ask(q, forced) {
+      var me = document.createElement("div");
+      me.className = "msg me";
+      me.textContent = q;
+      log.appendChild(me);
+      var results = forced ? [{ e: forced, s: 99 }] : find(q);
+      if (!forced && /^\s*(bonjour|salut|bonsoir|coucou|hello|hi|hey|good (morning|evening))\b/i.test(q) && (!results.length || results[0].s < 4)) {
+        add("bot", "<p>" + ui.hello + "</p>");
+        chips(CK_ASK.start.map(function (i) { return kb[i]; }));
+        return;
+      }
+      if (!results.length) {
+        add("bot", "<p>" + ui.unknown + "</p><p>" + contact() + "</p>");
+        chips(CK_ASK.start.map(function (i) { return kb[i]; }));
+        return;
+      }
+      var best = results[0].e;
+      add("bot", best.a + (best.wa ? "<p>" + contact() + "</p>" : ""));
+      var others = results.slice(1, 3).filter(function (r) { return r.s >= results[0].s / 2; }).map(function (r) { return r.e; });
+      if (others.length) {
+        var m = document.createElement("div");
+        m.className = "more";
+        m.textContent = ui.seeAlso;
+        log.lastChild.appendChild(m);
+        chips(others);
+      }
+    }
+
+    var started = false;
+    function open() {
+      box.classList.remove("hidden");
+      openBtn.classList.add("hidden");
+      if (!started) {
+        started = true;
+        add("bot", "<p>" + ui.welcome + "</p>");
+        chips(CK_ASK.start.map(function (i) { return kb[i]; }));
+      }
+      input.focus();
+    }
+    openBtn.addEventListener("click", open);
+    document.getElementById("ask-x").addEventListener("click", function () {
+      box.classList.add("hidden");
+      openBtn.classList.remove("hidden");
+    });
+    form.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var q = input.value.trim();
+      if (!q) return;
+      input.value = "";
+      ask(q);
+    });
   })();
 </script>
 </body>
